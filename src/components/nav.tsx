@@ -22,12 +22,12 @@ export function Nav({ variant = "dark" }: { variant?: "dark" | "light" }) {
         <div className="hidden md:flex items-center gap-10 text-[13px]">
           <Link href="/#services" className={`${linkColor} transition`}>Our Model</Link>
           <Link href="/credits" className={`${linkColor} transition`}>Cloud Credits</Link>
-          <a href="/#contact" className={`${linkColor} transition`}>Contact</a>
+          <Link href="/#contact" className={`${linkColor} transition`}>Contact</Link>
         </div>
         <div className="hidden md:block">
-          <a href="/#contact" className={`text-[13px] font-medium transition ${isDark ? "text-white hover:text-gray-300" : "text-[#1a1a1a] hover:text-white"}`}>
+          <Link href="/#contact" className={`text-[13px] font-medium transition ${isDark ? "text-white hover:text-gray-300" : "text-[#1a1a1a] hover:text-white"}`}>
             Get in Touch &rarr;
-          </a>
+          </Link>
         </div>
 
         <button onClick={() => setOpen(!open)} className="md:hidden p-2" aria-label="Menu">
@@ -44,7 +44,7 @@ export function Nav({ variant = "dark" }: { variant?: "dark" | "light" }) {
         <div className={`md:hidden ${mobileBg} border-t ${isDark ? "border-white/10" : "border-gray-200/60"} px-6 py-5 space-y-4`}>
           <Link href="/#services" onClick={() => setOpen(false)} className={`block text-sm ${linkColor} transition`}>Our Model</Link>
           <Link href="/credits" onClick={() => setOpen(false)} className={`block text-sm ${linkColor} transition`}>Cloud Credits</Link>
-          <a href="/#contact" onClick={() => setOpen(false)} className={`block text-sm ${linkColor} transition`}>Contact</a>
+          <Link href="/#contact" onClick={() => setOpen(false)} className={`block text-sm ${linkColor} transition`}>Contact</Link>
         </div>
       )}
     </nav>

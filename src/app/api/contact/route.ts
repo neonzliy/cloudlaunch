@@ -2,17 +2,32 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
-  const { firstName, lastName, company, phone, email, message } = body;
+  const { name, firstName, lastName, company, phone, stage, email, message, note } =
+    body;
 
-  if (!firstName || !lastName || !email) {
-    return NextResponse.json({ error: "Name and email are required" }, { status: 400 });
+  const fullName =
+    typeof name === "string" && name.trim()
+      ? name.trim()
+      : [firstName, lastName].filter(Boolean).join(" ").trim();
+
+  if (!fullName || !email) {
+    return NextResponse.json(
+      { error: "Name and email are required" },
+      { status: 400 }
+    );
   }
 
-  // For now, send to team email via Resend (or log for later)
-  // TODO: integrate Resend API when ready
-  console.log("Contact form submission:", { firstName, lastName, company, phone, email, message });
+  const inquiryNote = note || message || "";
 
-  // Send notification email via Resend if API key is available
+  console.log("Contact form submission:", {
+    name: fullName,
+    company,
+    phone,
+    stage,
+    email,
+    note: inquiryNote,
+  });
+
   if (process.env.RESEND_API_KEY) {
     try {
       await fetch("https://api.resend.com/emails", {
@@ -24,18 +39,20 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({
           from: "base261 <noreply@base261.com>",
           to: ["team@base261.com"],
-          subject: `New inquiry from ${firstName} ${lastName}${company ? ` (${company})` : ""}`,
+          subject: `New inquiry from ${fullName}${company ? ` (${company})` : ""}`,
           text: [
-            `Name: ${firstName} ${lastName}`,
+            `Name: ${fullName}`,
             company ? `Company: ${company}` : null,
+            stage ? `Stage / Monthly Spend: ${stage}` : null,
             phone ? `Phone: ${phone}` : null,
             `Email: ${email}`,
-            message ? `\nMessage:\n${message}` : null,
-          ].filter(Boolean).join("\n"),
+            inquiryNote ? `\nNote:\n${inquiryNote}` : null,
+          ]
+            .filter(Boolean)
+            .join("\n"),
         }),
       });
     } catch {
-      // Don't fail the request if email sending fails
       console.error("Failed to send notification email");
     }
   }

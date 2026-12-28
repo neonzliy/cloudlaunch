@@ -4,7 +4,8 @@ export function JsonLd() {
     "@type": "Organization",
     name: "base261",
     url: "https://base261.com",
-    description: "A digital innovation studio that incubates ideas, secures cloud infrastructure, and prepares startups for growth.",
+    description:
+      "Venture partner and infrastructure advisory helping early-stage startups access $10K+ in cloud credits and cut recurring infrastructure bills by 20%–35%.",
     email: "team@base261.com",
     foundingDate: "2026",
     sameAs: [],
