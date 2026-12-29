@@ -32,27 +32,28 @@ export function LandingHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-hairline">
-      <div className="max-w-5xl mx-auto px-6 h-[72px] flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 w-full bg-[#1a1a1a]/95 backdrop-blur-md border-b border-white/10">
+      <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
         <a
           href="#top"
-          className="font-serif text-2xl font-medium tracking-tight text-ink leading-none shrink-0"
+          className="text-[19px] text-white tracking-[-0.03em] shrink-0"
         >
-          base261
+          <span className="font-semibold">base</span>
+          <span className="font-light text-white/75">261</span>
         </a>
 
-        <div className="flex items-center gap-6 md:gap-8">
+        <div className="flex items-center gap-6 md:gap-10">
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-muted"
+            className="hidden md:flex items-center gap-8 text-[13px] font-normal text-gray-400"
           >
-            <a href="#deliverables" className="hover:text-ink transition-colors">
+            <a href="#deliverables" className="hover:text-white transition">
               What We Deliver
             </a>
-            <a href="#runway-check" className="hover:text-ink transition-colors">
+            <a href="#runway-check" className="hover:text-white transition">
               Runway Check
             </a>
-            <a href="#contact" className="hover:text-ink transition-colors">
+            <a href="#contact" className="hover:text-white transition">
               Contact
             </a>
           </nav>
@@ -62,7 +63,7 @@ export function LandingHeader() {
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-4 py-2.5 bg-forest text-paper text-sm font-medium rounded-none border border-forest hover:bg-[#162c23] hover:border-[#162c23] transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center px-4 py-2 bg-white hover:bg-gray-200 text-[#1a1a1a] text-[13px] font-medium rounded-lg transition whitespace-nowrap"
             >
               Book a 15-min call
             </a>
@@ -72,7 +73,7 @@ export function LandingHeader() {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={menuOpen}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 border border-hairline text-ink rounded-none hover:border-ink transition-colors"
+              className="md:hidden p-2 text-white"
             >
               <svg
                 className="w-5 h-5"
@@ -83,17 +84,17 @@ export function LandingHeader() {
               >
                 {menuOpen ? (
                   <path
-                    strokeLinecap="square"
-                    strokeLinejoin="miter"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     strokeWidth={1.5}
                     d="M6 18L18 6M6 6l12 12"
                   />
                 ) : (
                   <path
-                    strokeLinecap="square"
-                    strokeLinejoin="miter"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     strokeWidth={1.5}
-                    d="M4 7h16M4 12h16M4 17h16"
+                    d="M4 6h16M4 12h16M4 18h16"
                   />
                 )}
               </svg>
@@ -105,27 +106,27 @@ export function LandingHeader() {
       {menuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-hairline bg-paper px-6 py-4"
+          className="md:hidden bg-[#1a1a1a] border-t border-white/10 px-6 py-5"
         >
-          <div className="max-w-5xl mx-auto flex flex-col gap-3.5 text-sm font-medium text-muted">
+          <div className="max-w-5xl mx-auto flex flex-col gap-4 text-sm text-gray-400">
             <a
               href="#deliverables"
               onClick={() => setMenuOpen(false)}
-              className="hover:text-ink transition-colors"
+              className="hover:text-white transition"
             >
               What We Deliver
             </a>
             <a
               href="#runway-check"
               onClick={() => setMenuOpen(false)}
-              className="hover:text-ink transition-colors"
+              className="hover:text-white transition"
             >
               Runway Check
             </a>
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
-              className="hover:text-ink transition-colors"
+              className="hover:text-white transition"
             >
               Contact
             </a>
@@ -143,19 +144,19 @@ export function RunwayCheck() {
   const recommendation = getRunwayRecommendation(spend, creditStatus);
 
   return (
-    <div className="bg-surface border border-hairline rounded-none p-7 sm:p-10 md:p-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-forest mb-4">
-        INTERACTIVE RUNWAY CHECK
+    <div className="bg-[#1a1a1a] rounded-2xl p-8 md:p-14 text-white">
+      <p className="font-mono-label !text-gray-500 mb-4">
+        Interactive Runway Check
       </p>
-      <h2 className="font-serif text-3xl md:text-[42px] font-normal tracking-tight text-ink leading-[1.15] max-w-2xl">
+      <h2 className="text-3xl md:text-[42px] font-normal text-white font-heading max-w-2xl leading-[1.12]">
         Find your starting point in 10 seconds.
       </h2>
 
-      <div className="mt-9 grid sm:grid-cols-2 gap-6">
+      <div className="mt-10 grid sm:grid-cols-2 gap-6">
         <div className="flex flex-col gap-2">
           <label
             htmlFor="runway-spend"
-            className="text-[13px] font-medium text-ink"
+            className="text-[13px] font-medium text-gray-400"
           >
             Monthly cloud spend
           </label>
@@ -163,7 +164,7 @@ export function RunwayCheck() {
             id="runway-spend"
             value={spend}
             onChange={(e) => setSpend(e.target.value as SpendTier)}
-            className="w-full px-3.5 py-3 bg-paper border border-hairline rounded-none text-[15px] text-ink focus:outline-none focus:border-forest transition-colors cursor-pointer"
+            className="w-full px-4 py-3 bg-white border-0 rounded-lg text-sm text-[#1a1a1a] focus:outline-none focus:ring-2 focus:ring-white/30 cursor-pointer"
           >
             <option value="under_1k">Under $1K</option>
             <option value="1k_3k">$1K–$3K</option>
@@ -175,7 +176,7 @@ export function RunwayCheck() {
         <div className="flex flex-col gap-2">
           <label
             htmlFor="runway-credits"
-            className="text-[13px] font-medium text-ink"
+            className="text-[13px] font-medium text-gray-400"
           >
             Credit status
           </label>
@@ -183,7 +184,7 @@ export function RunwayCheck() {
             id="runway-credits"
             value={creditStatus}
             onChange={(e) => setCreditStatus(e.target.value as CreditStatus)}
-            className="w-full px-3.5 py-3 bg-paper border border-hairline rounded-none text-[15px] text-ink focus:outline-none focus:border-forest transition-colors cursor-pointer"
+            className="w-full px-4 py-3 bg-white border-0 rounded-lg text-sm text-[#1a1a1a] focus:outline-none focus:ring-2 focus:ring-white/30 cursor-pointer"
           >
             <option value="not_applied">Haven&apos;t applied</option>
             <option value="active">Credits active</option>
@@ -192,14 +193,14 @@ export function RunwayCheck() {
         </div>
       </div>
 
-      <div className="mt-8 pt-8 border-t border-hairline flex flex-col items-start gap-6">
+      <div className="mt-8 border border-white/10 rounded-xl p-6 md:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted mb-2">
+          <p className="font-mono-label !text-gray-500 mb-2">
             Recommended starting point
           </p>
           <p
             aria-live="polite"
-            className="font-serif text-2xl md:text-[30px] font-normal text-ink leading-[1.3]"
+            className="text-2xl md:text-[28px] font-normal text-white font-heading leading-snug"
           >
             {recommendation}
           </p>
@@ -209,7 +210,7 @@ export function RunwayCheck() {
           href={CALENDLY_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center px-5 py-3 bg-forest text-paper text-sm font-medium rounded-none border border-forest hover:bg-[#162c23] hover:border-[#162c23] transition-colors"
+          className="inline-flex items-center justify-center px-5 py-3 bg-white hover:bg-gray-200 text-[#1a1a1a] text-sm font-medium rounded-lg transition shrink-0"
         >
           Book a 15-min review &rarr;
         </a>
@@ -244,7 +245,6 @@ export function EditorialContactForm() {
     window.open(targetUrl, "_blank", "noopener,noreferrer");
     setCalendlyFallbackUrl(targetUrl);
 
-    // Keep existing /api/contact backend submission in parallel (non-blocking)
     if (trimmedName && trimmedEmail) {
       fetch("/api/contact", {
         method: "POST",
@@ -265,13 +265,13 @@ export function EditorialContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-surface border border-hairline rounded-none p-7 sm:p-9 space-y-5"
+      className="bg-[#f0f0ec] rounded-2xl p-8 md:p-10 space-y-5"
     >
-      <div className="grid sm:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-2">
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div>
           <label
             htmlFor="contact-name"
-            className="text-[13px] font-medium text-ink"
+            className="block text-[13px] font-medium text-gray-600 mb-1.5"
           >
             Name
           </label>
@@ -284,14 +284,14 @@ export function EditorialContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Alex Rivera"
-            className="w-full px-3.5 py-3 bg-paper border border-hairline rounded-none text-[15px] text-ink placeholder:text-muted/60 focus:outline-none focus:border-forest transition-colors"
+            className="w-full px-4 py-3 bg-white border-0 rounded-lg text-sm text-[#1a1a1a] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1a1a1a]/20"
           />
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div>
           <label
             htmlFor="contact-email"
-            className="text-[13px] font-medium text-ink"
+            className="block text-[13px] font-medium text-gray-600 mb-1.5"
           >
             Work email
           </label>
@@ -304,16 +304,16 @@ export function EditorialContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="alex@company.com"
-            className="w-full px-3.5 py-3 bg-paper border border-hairline rounded-none text-[15px] text-ink placeholder:text-muted/60 focus:outline-none focus:border-forest transition-colors"
+            className="w-full px-4 py-3 bg-white border-0 rounded-lg text-sm text-[#1a1a1a] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1a1a1a]/20"
           />
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-2">
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div>
           <label
             htmlFor="contact-company"
-            className="text-[13px] font-medium text-ink"
+            className="block text-[13px] font-medium text-gray-600 mb-1.5"
           >
             Company
           </label>
@@ -326,14 +326,14 @@ export function EditorialContactForm() {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Acme Labs"
-            className="w-full px-3.5 py-3 bg-paper border border-hairline rounded-none text-[15px] text-ink placeholder:text-muted/60 focus:outline-none focus:border-forest transition-colors"
+            className="w-full px-4 py-3 bg-white border-0 rounded-lg text-sm text-[#1a1a1a] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1a1a1a]/20"
           />
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div>
           <label
             htmlFor="contact-stage"
-            className="text-[13px] font-medium text-ink"
+            className="block text-[13px] font-medium text-gray-600 mb-1.5"
           >
             Stage / Monthly Spend
           </label>
@@ -342,7 +342,7 @@ export function EditorialContactForm() {
             name="stage"
             value={stage}
             onChange={(e) => setStage(e.target.value)}
-            className="w-full px-3.5 py-3 bg-paper border border-hairline rounded-none text-[15px] text-ink focus:outline-none focus:border-forest transition-colors cursor-pointer"
+            className="w-full px-4 py-3 bg-white border-0 rounded-lg text-sm text-[#1a1a1a] focus:outline-none focus:ring-2 focus:ring-[#1a1a1a]/20 cursor-pointer"
           >
             <option value="Pre-seed · Under $1K/mo">
               Pre-seed · Under $1K/mo
@@ -354,10 +354,10 @@ export function EditorialContactForm() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div>
         <label
           htmlFor="contact-note"
-          className="text-[13px] font-medium text-ink"
+          className="block text-[13px] font-medium text-gray-600 mb-1.5"
         >
           Optional note
         </label>
@@ -368,13 +368,13 @@ export function EditorialContactForm() {
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Cloud provider, current credit status, or upcoming infrastructure milestones"
-          className="w-full px-3.5 py-3 bg-paper border border-hairline rounded-none text-[15px] text-ink placeholder:text-muted/60 focus:outline-none focus:border-forest transition-colors resize-y"
+          className="w-full px-4 py-3 bg-white border-0 rounded-lg text-sm text-[#1a1a1a] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1a1a1a]/20 resize-none"
         />
       </div>
 
       <button
         type="submit"
-        className="w-full px-5 py-3.5 bg-forest text-paper text-sm font-medium rounded-none border border-forest hover:bg-[#162c23] hover:border-[#162c23] transition-colors cursor-pointer"
+        className="w-full bg-[#1a1a1a] hover:bg-[#333] text-white font-medium py-3.5 rounded-lg transition text-sm cursor-pointer"
       >
         Request 15-min review
       </button>
@@ -383,7 +383,7 @@ export function EditorialContactForm() {
         <div
           role="status"
           aria-live="polite"
-          className="p-4 bg-paper border border-forest rounded-none text-sm text-ink leading-relaxed"
+          className="p-4 bg-white border border-gray-300 rounded-lg text-sm text-[#1a1a1a] leading-relaxed"
         >
           Opening Calendly in a new tab to confirm your 15-minute review. If
           your browser blocked the popup,{" "}
@@ -391,7 +391,7 @@ export function EditorialContactForm() {
             href={calendlyFallbackUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-forest font-semibold underline underline-offset-2"
+            className="font-semibold underline underline-offset-2 hover:text-gray-600 transition"
           >
             continue to Calendly here
           </a>
